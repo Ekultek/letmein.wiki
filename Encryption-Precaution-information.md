@@ -2,7 +2,7 @@
 
 ## Master password:
 
-All passwords are encrypted using standard secure encryption. Your stored master password is encrypted with two million passes of Pythons built in [`PBKDF2-HMAC-SHA-256`](https://en.wikipedia.org/wiki/PBKDF2) encryption technique, the two million passes will help cut down on bruteforce attempts by slowing down the hashing, the hashing takes around 1.9 seconds before the hashed value of the password is stored. An example of the stored master password looks like so:
+All passwords are encrypted using standard secure encryption. Your stored master password is encrypted with two million passes of Pythons built in [`PBKDF2-HMAC-SHA-256`](https://en.wikipedia.org/wiki/PBKDF2) encryption technique, the 1.5 million passes will help cut down on bruteforce attempts by slowing down the hashing, the hashing takes around 1.5 seconds before the hashed value of the password is stored. An example of the stored master password looks like so:
 
 ```
 ��nT���ڋW�=1GHfgjmeb4RVC0rnBtLbeDdkEDEgShjCO5NKlDXF-85wY=�WC`����G�zS:44
@@ -36,3 +36,7 @@ As you can see each password is heavily encrypted.
  - Each password is encrypted using a key instead of a password. The key is generated from your first initialized password, and will be between 100-500 characters long with 78 bytes of random unique salt.
  - If your entered password hash fails to match the correct password hash three times in a row, all data in the home directory will be deleted with the aforementioned method.
  - Bruteforcing is possible, however with the time it takes to run through the hashing it is not feasible (theoretically).
+
+# Misc information
+
+Letmein uses a cache system that will cache the master password into memory when in use. The cache will only live for 1 0seconds and once the TTL is finished it will recache itself.
